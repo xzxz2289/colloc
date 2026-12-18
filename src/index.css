@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F7F9;
+    color: #141923;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #1D4ED8;
+  }
+}
+
+/* 3D Flashcard Flip Mechanics (compositor-only transform) */
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-flipper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  position: relative;
+}
+
+.card-face-back {
+  position: relative;
+  transform: rotateY(180deg);
+}
+
+.card-flipper:not(.is-flipped) .card-face-back {
+  pointer-events: none;
+}
+
+.card-flipper.is-flipped .card-face-front {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flipper {
+    transition: none;
+  }
+  .card-flipper.is-flipped {
+    transform: none;
+  }
+  .card-flipper:not(.is-flipped) .card-face-back {
+    display: none;
+  }
+  .card-flipper.is-flipped .card-face-front {
+    display: none;
+  }
+  .card-flipper.is-flipped .card-face-back {
+    transform: none;
+  }
+}
+
+/* Subtle KaTeX scroll safety on narrow screens */
+.katex-display {
+  margin: 0.4em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15em 0;
+}
+
+.katex {
+  font-size: 1.08em;
+}
