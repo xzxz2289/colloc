@@ -6,7 +6,39 @@ export type StudyMode = 'flashcards' | 'quiz';
 
 export type DeckScope = 'all' | 'review' | 'bookmarked' | 'new';
 
-export type ActiveTab = 'trainer' | 'topics' | 'reference' | 'progress';
+export type ActiveTab = 'trainer' | 'topics' | 'reference' | 'variants' | 'progress';
+
+export type VariantSectionKind =
+  | 'definition'
+  | 'property'
+  | 'theorem'
+  | 'corollary'
+  | 'lemma'
+  | 'remark';
+
+export interface VariantSection {
+  id: string;
+  kind: VariantSectionKind;
+  number: string;
+  pageRef?: string;
+  title: string;
+  formulaLatex?: string;
+  content: string;
+  proof?: string;
+}
+
+export interface ExamVariant {
+  id: string;
+  number: number;
+  question: string;
+  subject: SubjectId;
+  topicId: string;
+  chapters: string;
+  pages: string;
+  summary: string;
+  plan: string[];
+  sections: VariantSection[];
+}
 
 export interface Topic {
   id: string;

@@ -23,6 +23,7 @@ import { TopBar } from './components/TopBar';
 import { TrainerView } from './components/TrainerView';
 import { TopicsView } from './components/TopicsView';
 import { ReferenceView } from './components/ReferenceView';
+import { VariantsView } from './components/VariantsView';
 import { ProgressView } from './components/ProgressView';
 
 export default function App() {
@@ -397,6 +398,10 @@ export default function App() {
             onDeleteCustomCard={handleDeleteCustomCard}
             onPracticeTopic={(id) => handleStartTopic(id, 'flashcards')}
           />
+        )}
+
+        {activeTab === 'variants' && (
+          <VariantsView onPracticeTopic={(id) => handleStartTopic(id, 'flashcards')} />
         )}
 
         {activeTab === 'progress' && (

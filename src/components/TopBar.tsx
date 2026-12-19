@@ -10,6 +10,7 @@ const NAV_ITEMS: { id: ActiveTab; label: string }[] = [
   { id: 'trainer', label: 'Тренажёр' },
   { id: 'topics', label: 'Темы' },
   { id: 'reference', label: 'Справочник' },
+  { id: 'variants', label: 'Варианты' },
   { id: 'progress', label: 'Прогресс' },
 ];
 

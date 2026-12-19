@@ -68,8 +68,9 @@ test('filterCards respects chapter, topic, kind, scope, proof text, and theorem 
     scope: 'all',
     query: '',
   });
-  assert.equal(ch7Only.length, 30);
+  assert.equal(ch7Only.length, 37);
   assert.ok(ch7Only.every((c) => c.subject === 'ch7'));
+  assert.ok(ch7Only.some((c) => c.id === 'ch7-def-polynomial'));
 
   const ch9Only = filterCards(SEED_CARDS, map, {
     subject: 'ch9',
@@ -78,7 +79,7 @@ test('filterCards respects chapter, topic, kind, scope, proof text, and theorem 
     scope: 'all',
     query: '',
   });
-  assert.equal(ch9Only.length, 7);
+  assert.equal(ch9Only.length, 8);
 
   const reviewOnly = filterCards(SEED_CARDS, map, {
     subject: 'all',
@@ -140,7 +141,7 @@ test('computeOverallStats and computeTopicStats aggregate accurately across chap
   map = applyCardAnswer(map, 'ch5-prop-ext', 'incorrect', 2);
 
   const overall = computeOverallStats(SEED_CARDS, map);
-  assert.equal(overall.totalCards, 79);
+  assert.equal(overall.totalCards, 94);
   assert.equal(overall.studiedCards, 2);
   assert.equal(overall.masteredCards, 1);
   assert.equal(overall.reviewCards, 1);
@@ -149,7 +150,7 @@ test('computeOverallStats and computeTopicStats aggregate accurately across chap
   const topicStats = computeTopicStats(TOPICS, SEED_CARDS, map);
   assert.equal(topicStats.length, 15);
   const ch5Construction = topicStats.find((s) => s.topic.id === 'ch5-construction')!;
-  assert.equal(ch5Construction.totalCards, 3);
+  assert.equal(ch5Construction.totalCards, 4);
   assert.equal(ch5Construction.masteredCards, 1);
   assert.equal(ch5Construction.reviewCards, 1);
   assert.equal(ch5Construction.accuracy, 50);
